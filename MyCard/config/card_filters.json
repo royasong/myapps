@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-09-14T09:20:00+09:00",
+  "updated_at": "2026-10-31T10:00:00+09:00",
   "filters": [
     {
       "id": "hyundaicard_naver_approval_v1",
@@ -322,6 +322,21 @@
       ],
       "added_at": "2026-09-14T09:20:00+09:00",
       "added_from_ts": 1787882683891
+    },
+    {
+      "id": "hyundaicard_sktm_cancel_v1",
+      "card_company": "SK 현대카드",
+      "package": "com.hyundaicard.appcard",
+      "match": {
+        "title_regex": "현대카드",
+        "body_regex": "SKT[^\\r\\n]{0,30}승인취소\\s*(?<amount>[0-9,]+)원[\\s\\S]*?\\r?\\n(?<merchant>[^\\r\\n]+?)\\s*\\r?\\n누적",
+        "type": "cancel"
+      },
+      "examples": [
+        "홍*동 님, 현대 SKT M할인형 승인취소 21,590원 일시불, 10/21 20:35 \r\n코스트코코리아 \r\n누적1,781,981원"
+      ],
+      "added_at": "2026-10-31T10:00:00+09:00",
+      "added_from_ts": 1792582527998
     }
   ]
 }

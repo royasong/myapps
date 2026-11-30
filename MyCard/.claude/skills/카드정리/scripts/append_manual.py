@@ -4,7 +4,7 @@
 형식은 notif/ManualEntryActivity.kt saveManualEntry()와 동일 (pkg=com.example.mycard.manual).
 알림이 있는 건(notification_found=true)은 필터로 고쳐야 하므로 넣지 않는다.
 """
-import argparse, datetime as dt, json, os, sys
+import argparse, datetime as dt, json, os, re, sys
 
 sys.stdout.reconfigure(encoding='utf-8')
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -19,14 +19,16 @@ def main():
 
     missing = [m for m in json.load(open(os.path.join(args.work, 'missing.json'), encoding='utf-8'))
                if not m['notification_found']]
-    per_day = {}
+    src = open(args.raw, encoding='utf-8').read()
+    used_ts = {int(t) for t in re.findall(r'"ts":\s*(\d+)', src)}
     entries = []
     for item in missing:
         day = dt.date.fromisoformat(item['date'])
-        order = per_day.get(item['date'], 0)
-        per_day[item['date']] = order + 1
-        when = dt.datetime(day.year, day.month, day.day, 12, 0, tzinfo=KST) + dt.timedelta(minutes=order)
+        when = dt.datetime(day.year, day.month, day.day, 12, 0, tzinfo=KST)
+        while int(when.timestamp() * 1000) in used_ts:
+            when += dt.timedelta(minutes=1)
         ts = int(when.timestamp() * 1000)
+        used_ts.add(ts)
         amount = item['amount']
         type_text = '취소' if amount < 0 else '승인'
         text = f"{item['company']} {type_text} {abs(amount):,}원 {item['merchant']}"
@@ -37,7 +39,6 @@ def main():
             'filterId': item['filterId'], 'parsedAt': ts,
         })
 
-    src = open(args.raw, encoding='utf-8').read()
     with open(args.out, 'w', encoding='utf-8', newline='\n') as out:
         out.write(src if src.endswith('\n') or not src else src + '\n')
         for entry in entries:
