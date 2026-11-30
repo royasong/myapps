@@ -18,7 +18,7 @@ CARDS = [
     ('하나 매직 9207', 'hana_9207', 'com.hanaskcard.paycla', 'hanacard_magic_9207_approval_v1', 'hanacard_magic_9207_cancel_v1'),
     ('하나 브로드 0179', 'hana_0179', 'com.hanaskcard.paycla', 'hanacard_broad_0179_approval_v1', 'hanacard_broad_0179_cancel_v1'),
     ('네이버 현대카드', 'hyundai_naver', 'com.hyundaicard.appcard', 'hyundaicard_naver_approval_v2', None),
-    ('SK 현대카드', 'hyundai_sk', 'com.hyundaicard.appcard', 'hyundaicard_sk_m_approval_v1', None),
+    ('SK 현대카드', 'hyundai_sk', 'com.hyundaicard.appcard', 'hyundaicard_sk_m_approval_v1', 'hyundaicard_sktm_cancel_v1'),
     ('신한카드 8423', 'shinhan_8423', 'com.shcard.smartpay', 'shinhancard_8423_approval_v1', 'shinhancard_8423_cancel_v1'),
 ]
 
