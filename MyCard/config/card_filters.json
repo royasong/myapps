@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-10-31T10:00:00+09:00",
+  "updated_at": "2026-12-12T12:00:00+09:00",
   "filters": [
     {
       "id": "hyundaicard_naver_approval_v1",
@@ -337,6 +337,36 @@
       ],
       "added_at": "2026-10-31T10:00:00+09:00",
       "added_from_ts": 1792582527998
+    },
+    {
+      "id": "hyundaicard_sms_naver_approval_v1",
+      "card_company": "네이버 현대카드",
+      "package": "com.samsung.android.messaging",
+      "match": {
+        "title_regex": "현대카드|1577-6200",
+        "body_regex": "네이버[^\\r\\n]{0,20}승인\\r?\\n[^\\r\\n]*\\r?\\n(?<amount>[0-9,]+)원[^\\r\\n]*\\r?\\n[^\\r\\n]*\\r?\\n(?<merchant>[^\\r\\n]+?)\\s*\\r?\\n누적",
+        "type": "approval"
+      },
+      "examples": [
+        "[Web발신]\n현대 네이버 승인\n홍*동\n7,500원 일시불\n12/05 12:01\n쿠팡\n누적1,003,637원"
+      ],
+      "added_at": "2026-12-12T12:00:00+09:00",
+      "added_from_ts": 1796439901945
+    },
+    {
+      "id": "hyundaicard_sms_sktm_approval_v1",
+      "card_company": "SK 현대카드",
+      "package": "com.samsung.android.messaging",
+      "match": {
+        "title_regex": "현대카드|1577-6200",
+        "body_regex": "SKT[^\\r\\n]{0,30}승인\\r?\\n[^\\r\\n]*\\r?\\n(?<amount>[0-9,]+)원[^\\r\\n]*\\r?\\n[^\\r\\n]*\\r?\\n(?<merchant>[^\\r\\n]+?)\\s*\\r?\\n누적",
+        "type": "approval"
+      },
+      "examples": [
+        "[Web발신]\n현대 SKT M할인형 승인\n홍*동\n482,400원 일시불\n12/07 08:23\n트리니티항공\n누적1,664,907원"
+      ],
+      "added_at": "2026-12-12T12:00:00+09:00",
+      "added_from_ts": 1796599587077
     }
   ]
 }
