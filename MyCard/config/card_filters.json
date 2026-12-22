@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-12T12:00:00+09:00",
+  "updated_at": "2026-12-22T23:30:00+09:00",
   "filters": [
     {
       "id": "hyundaicard_naver_approval_v1",
@@ -367,6 +367,36 @@
       ],
       "added_at": "2026-12-12T12:00:00+09:00",
       "added_from_ts": 1796599587077
+    },
+    {
+      "id": "shinhancard_8423_approval_v2",
+      "card_company": "신한카드 8423",
+      "package": "com.shcard.smartpay",
+      "match": {
+        "title_regex": "",
+        "body_regex": "\\[신한카드\\(8423\\)승인\\][\\s\\S]*?승인금액:\\s*(?<amount>[0-9,]+)원[\\s\\S]*?가맹점명:\\s*(?<merchant>[^\\r\\n]+)",
+        "type": "approval"
+      },
+      "examples": [
+        "[신한카드(8423)승인] 홍*동\n- 승인금액: 5,000원(일시불)\n- 승인일시: 12/16 07:24\n- 가맹점명: 안녕약국\n- 누적금액: 988,684원\n\n[신한카드 1544-7000]"
+      ],
+      "added_at": "2026-12-22T23:30:00+09:00",
+      "added_from_ts": 1797372833598
+    },
+    {
+      "id": "shinhancard_8423_cancel_v3",
+      "card_company": "신한카드 8423",
+      "package": "com.shcard.smartpay",
+      "match": {
+        "title_regex": "",
+        "body_regex": "\\[신한카드\\(8423\\)\\s*(?:승인\\s*)?취소\\][\\s\\S]*?취소금액:\\s*(?<amount>[0-9,]+)원[\\s\\S]*?가맹점명:\\s*(?<merchant>[^\\r\\n]+)",
+        "type": "cancel"
+      },
+      "examples": [
+        "[신한카드(8423)승인 취소] 홍*동\n- 취소금액: 150,000원(일시불)\n- 취소일시: 12/14 19:49\n- 가맹점명: (주)위굴리 구도일주"
+      ],
+      "added_at": "2026-12-22T23:30:00+09:00",
+      "added_from_ts": 1797372833598
     }
   ]
 }
